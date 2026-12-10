@@ -1,83 +1,33 @@
-Dataset (Customer Personality Data)
-        ↓
-Data Preprocessing
-(Missing Values, Cleaning, Encoding)
-        ↓
-Feature Engineering
-(Age, Total Spending, Campaign Response)
-        ↓
-Feature Scaling
-(StandardScaler)
-        ↓
-K-Means Clustering
-(Elbow Method → Optimal K)
-        ↓
-Cluster Formation
-(Customer Segments)
-        ↓
-Visualization & Insights
-        ↓
-Business Actions
-(Targeted Marketing, Personalization)
+# Customer Segmentation using K-Means
 
-**Customer Segmentation using K-Means Clustering**
-**📌 Overview**
+An exploratory customer segmentation project using the Customer Personality Analysis marketing campaign dataset.
 
-This project performs customer segmentation using K-Means Clustering to group customers based on their income, spending behavior, and campaign interactions. The goal is to help businesses understand customer patterns and design targeted marketing strategies.
+## Notebooks
 
-**🎯 Problem Statement**
+- [Original notebook](Customer%20Segmentation%20using%20K-Means.ipynb): initial analysis and K-Means clustering.
+- [Improved notebook](Customer_Segmentation_Improved.ipynb): reproducible workflow with portable data loading, current-year age calculation, selected behavior features, feature scaling, elbow and silhouette diagnostics, and cluster profiling.
 
-Businesses often treat all customers the same, leading to inefficient marketing.
-This project aims to:
+## Workflow in the improved notebook
 
-Identify distinct customer groups
-Improve targeted marketing
-Increase customer engagement and ROI
-**📊 Dataset**
-Customer Personality Analysis Dataset
-Contains information about:
-Income
-Spending habits
-Product purchases
-Campaign responses
-**⚙️ Approach**
-1. Data Preprocessing
-Handled missing values
-Removed irrelevant columns
-Converted categorical data into numerical format
-2. Feature Engineering
-Created Age from birth year
-Calculated Total Spending across product categories
-Aggregated Campaign Responses
-3. Feature Scaling
-Applied StandardScaler to normalize data for distance-based clustering
-4. Clustering
-Used K-Means algorithm
-Determined optimal clusters using the Elbow Method
-5. Visualization
-Plotted clusters to analyze customer segments
-**📈 Results**
-Customers were segmented into meaningful groups such as:
-High-value customers
-Low engagement customers
-Potential growth customers
+1. Load the tab-separated `marketing_campaign.csv` file.
+2. Handle missing income values and engineer age, total spending, purchase count, and campaign acceptances where source columns exist.
+3. Select interpretable numeric customer behavior features and impute remaining missing values.
+4. Standardize selected features before applying K-Means.
+5. Compare candidate cluster counts using inertia and silhouette score.
+6. Profile cluster sizes and average feature values, then visualize income versus spending when those fields are available.
 
-These insights help in:
+## Dataset
 
-Personalized marketing
-Customer retention strategies
-Better business decision-making
-**🚀 Features**
-End-to-end ML pipeline
-Real-world dataset
-Feature engineering for better insights
-Cluster visualization
-Scalable for business use
-**🛠️ Tech Stack**
-Python
-Pandas, NumPy
-Scikit-learn
-Matplotlib, Seaborn
-▶️ How to Run
-pip install -r requirements.txt
-python main.py
+Download the Customer Personality Analysis dataset and place `marketing_campaign.csv` beside the notebook. The dataset is not included in this repository.
+
+## Run
+
+Open `Customer_Segmentation_Improved.ipynb` in Jupyter or Google Colab, install the dependencies in its first cell, and run all cells. Update the dataset path if needed.
+
+## Tools
+
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn.
+
+## Notes
+
+Cluster IDs are arbitrary. Assign business labels such as high-value or low-engagement only after inspecting the cluster profile table. K-Means results depend on selected features, outliers, and the number of clusters. This is exploratory analysis; business impact has not been experimentally established.
